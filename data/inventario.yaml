@@ -1,0 +1,114 @@
+- created_at: '2026-07-28 02:10:24.700553'
+  estado: activo
+  hostname: kubernetes.docker.internal
+  ip: 127.0.0.1
+  mac: pendiente
+  puertos_abiertos:
+  - 135
+  - 445
+  sistema: desconocido
+  tipo: pc
+  updated_at: '2026-07-28 02:10:24.700553'
+- created_at: '2026-07-28 02:05:47.812961'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.254
+  mac: ac-60-6f-08-b8-70
+  puertos_abiertos:
+  - 80
+  sistema: desconocido
+  tipo: servidor
+  updated_at: '2026-07-28 02:54:54.945761'
+- created_at: '2026-07-28 02:45:09.076945'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.64
+  mac: f0-6e-0b-fc-ee-b3
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:45:09.076945'
+- created_at: '2026-07-28 02:13:39.506990'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.65
+  mac: de-70-fd-29-c0-7b
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:46:21.430160'
+- created_at: '2026-07-28 02:13:39.732771'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.66
+  mac: ca-09-0b-61-45-8e
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:54:53.450257'
+- created_at: '2026-07-28 02:05:46.996608'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.69
+  mac: 2c-2b-f9-f9-a7-c4
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:54:53.668179'
+- created_at: '2026-07-28 02:13:40.158852'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.71
+  mac: 02-6e-56-25-66-92
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:54:53.881683'
+- created_at: '2026-07-28 02:05:47.195998'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.72
+  mac: 8a-28-72-d5-60-04
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:54:54.096456'
+- created_at: '2026-07-28 02:05:47.402223'
+  estado: activo
+  hostname: DYBALA
+  ip: 192.168.1.74
+  mac: pendiente
+  puertos_abiertos:
+  - 135
+  - 139
+  - 445
+  sistema: desconocido
+  tipo: pc
+  updated_at: '2026-07-28 02:54:54.286066'
+- created_at: '2026-07-28 02:13:41.029131'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.77
+  mac: 58-b1-0f-e1-0f-ee
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:54:54.483774'
+- created_at: '2026-07-28 02:13:41.254605'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.84
+  mac: 62-68-29-97-2f-7c
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:43:21.668766'
+- created_at: '2026-07-28 02:05:47.598218'
+  estado: activo
+  hostname: desconocido
+  ip: 192.168.1.87
+  mac: 8e-4f-90-3a-a9-0b
+  puertos_abiertos: []
+  sistema: desconocido
+  tipo: desconocido
+  updated_at: '2026-07-28 02:54:54.714581'

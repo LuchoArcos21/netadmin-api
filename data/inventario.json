@@ -1,0 +1,143 @@
+[
+    {
+        "ip": "127.0.0.1",
+        "hostname": "kubernetes.docker.internal",
+        "mac": "pendiente",
+        "tipo": "pc",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [
+            135,
+            445
+        ],
+        "created_at": "2026-07-28 02:10:24.700553",
+        "updated_at": "2026-07-28 02:10:24.700553"
+    },
+    {
+        "ip": "192.168.1.254",
+        "hostname": "desconocido",
+        "mac": "ac-60-6f-08-b8-70",
+        "tipo": "servidor",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [
+            80
+        ],
+        "created_at": "2026-07-28 02:05:47.812961",
+        "updated_at": "2026-07-28 02:54:54.945761"
+    },
+    {
+        "ip": "192.168.1.64",
+        "hostname": "desconocido",
+        "mac": "f0-6e-0b-fc-ee-b3",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:45:09.076945",
+        "updated_at": "2026-07-28 02:45:09.076945"
+    },
+    {
+        "ip": "192.168.1.65",
+        "hostname": "desconocido",
+        "mac": "de-70-fd-29-c0-7b",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:13:39.506990",
+        "updated_at": "2026-07-28 02:46:21.430160"
+    },
+    {
+        "ip": "192.168.1.66",
+        "hostname": "desconocido",
+        "mac": "ca-09-0b-61-45-8e",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:13:39.732771",
+        "updated_at": "2026-07-28 02:54:53.450257"
+    },
+    {
+        "ip": "192.168.1.69",
+        "hostname": "desconocido",
+        "mac": "2c-2b-f9-f9-a7-c4",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:05:46.996608",
+        "updated_at": "2026-07-28 02:54:53.668179"
+    },
+    {
+        "ip": "192.168.1.71",
+        "hostname": "desconocido",
+        "mac": "02-6e-56-25-66-92",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:13:40.158852",
+        "updated_at": "2026-07-28 02:54:53.881683"
+    },
+    {
+        "ip": "192.168.1.72",
+        "hostname": "desconocido",
+        "mac": "8a-28-72-d5-60-04",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:05:47.195998",
+        "updated_at": "2026-07-28 02:54:54.096456"
+    },
+    {
+        "ip": "192.168.1.74",
+        "hostname": "DYBALA",
+        "mac": "pendiente",
+        "tipo": "pc",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [
+            135,
+            139,
+            445
+        ],
+        "created_at": "2026-07-28 02:05:47.402223",
+        "updated_at": "2026-07-28 02:54:54.286066"
+    },
+    {
+        "ip": "192.168.1.77",
+        "hostname": "desconocido",
+        "mac": "58-b1-0f-e1-0f-ee",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:13:41.029131",
+        "updated_at": "2026-07-28 02:54:54.483774"
+    },
+    {
+        "ip": "192.168.1.84",
+        "hostname": "desconocido",
+        "mac": "62-68-29-97-2f-7c",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:13:41.254605",
+        "updated_at": "2026-07-28 02:43:21.668766"
+    },
+    {
+        "ip": "192.168.1.87",
+        "hostname": "desconocido",
+        "mac": "8e-4f-90-3a-a9-0b",
+        "tipo": "desconocido",
+        "sistema": "desconocido",
+        "estado": "activo",
+        "puertos_abiertos": [],
+        "created_at": "2026-07-28 02:05:47.598218",
+        "updated_at": "2026-07-28 02:54:54.714581"
+    }
+]

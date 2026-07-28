@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NetAdmin API - Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+      :root{
+        --green-900: #0f5f3a; /* sidebar */
+        --green-600: #047857; /* primary */
+        --green-500: #10b981;
+        --muted: #6b7280;
+        --card-bg: #ffffff;
+        --bg: #f3f7f3;
+      }
+      body{font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: var(--bg); color:#0f172a}
+      .app-layout{min-height:100vh;display:flex}
+
+      /* Sidebar */
+      .sidebar{width:280px;background:linear-gradient(180deg,var(--green-900),#0c4f30);color:#e6fff0;padding:22px;display:flex;flex-direction:column}
+      .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+      .brand .logo{width:38px;height:38px;border-radius:6px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center}
+      .nav-link{color:rgba(255,255,255,0.95);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+      .nav-link:hover,.nav-link.active{background:rgba(255,255,255,0.06);text-decoration:none}
+      .sidebar .status{margin-top:auto;padding:14px;background:rgba(0,0,0,0.06);border-radius:12px;font-size:13px}
+
+      /* Main content */
+      .main{flex:1;padding:28px}
+      .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+      .topbar .btn-update{background:var(--green-600);color:white}
+
+      /* Cards */
+      .stats-row .card{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,0.06);transition:transform .18s ease, box-shadow .18s ease}
+      .stats-row .card:hover{transform:translateY(-6px)}
+      .stat-icon{width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,rgba(16,185,129,0.12),rgba(4,120,87,0.06));display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--green-600)}
+      .metric{font-size:30px;font-weight:700;color:var(--green-600)}
+
+      /* Panels */
+      .panel{background:var(--card-bg);padding:18px;border-radius:14px;border:1px solid rgba(15,23,42,0.04)}
+      .panel h5{font-weight:700}
+      .table-sm td,.table-sm th{padding:.6rem}
+
+      /* Timeline */
+      .timeline .item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f1f5f9}
+      .timeline .dot{width:12px;height:12px;border-radius:50%;background:var(--green-500);margin-top:6px}
+
+      /* Charts */
+      .chart-card{display:flex;gap:18px;align-items:center}
+
+      /* Responsive */
+      @media (max-width: 991px){
+        .sidebar{display:none}
+        .main{padding:18px}
+      }
+
+      /* Smooth appear animations */
+      .fade-in{animation:fadeIn .38s ease both}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    </style>
+  </head>
+  <body>
+
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar fade-in">
+        <div class="brand">
+          <div class="logo"><i class="fa-solid fa-network-wired fa-lg"></i></div>
+          <div>
+            <div style="font-weight:700">NetAdmin API</div>
+            <small style="color:rgba(255,255,255,0.85)">Panel de administración</small>
+          </div>
+        </div>
+
+        <nav class="nav flex-column">
+          <a class="nav-link active" href="/dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-desktop"></i> Dispositivos</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-wifi"></i> Escanear Red</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-terminal"></i> Comandos</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-download"></i> Exportar</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-clock-rotate-left"></i> Historial</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-bell"></i> Eventos</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-file-lines"></i> Reportes</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-calendar-alt"></i> Scheduler</a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a>
+        </nav>
+
+        <div class="status">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;background:#34d399;border-radius:50%"></span> Estado del sistema <strong style="margin-left:6px">En línea</strong></div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <div class="topbar">
+          <div>
+            <h2>Bienvenido, admin</h2>
+            <div class="text-muted">Resumen general de tu inventario y actividad del sistema.</div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <small class="text-muted"><i class="fa-regular fa-clock"></i> {{ now if now is defined else '' }}</small>
+            <div class="dropdown">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">admin</button>
+              <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">Perfil</a></li></ul>
+            </div>
+            <button class="btn btn-update btn-sm">Actualizar</button>
+          </div>
+        </div>
+
+        <!-- Stats cards -->
+        <div class="row g-3 stats-row mb-3">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card p-3 d-flex align-items-start gap-3">
+              <div class="stat-icon"><i class="fa-solid fa-desktop"></i></div>
+              <div>
+                <div class="text-muted">Dispositivos</div>
+                <div class="metric">{{ total_dispositivos }}</div>
+                <small class="text-muted">En inventario</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card p-3 d-flex align-items-start gap-3">
+              <div class="stat-icon"><i class="fa-solid fa-signal"></i></div>
+              <div>
+                <div class="text-muted">Activos</div>
+                <div class="metric">{{ dispositivos_activos }}</div>
+                <small class="text-muted">Dispositivos activos</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card p-3 d-flex align-items-start gap-3">
+              <div class="stat-icon"><i class="fa-solid fa-calendar-day"></i></div>
+              <div>
+                <div class="text-muted">Eventos hoy</div>
+                <div class="metric">{{ eventos_hoy }}</div>
+                <small class="text-muted">Eventos registrados</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card p-3 d-flex align-items-start gap-3">
+              <div class="stat-icon"><i class="fa-solid fa-search"></i></div>
+              <div>
+                <div class="text-muted">Escaneos</div>
+                <div class="metric">{{ escaneos_24h }}</div>
+                <small class="text-muted">Últimas 24 horas</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Devices + Activity -->
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-lg-7">
+            <div class="panel">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5>Dispositivos recientes</h5>
+                <a href="#" class="text-success small">Ver todos los dispositivos →</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                  <thead class="table-light"><tr><th>IP</th><th>Nombre</th><th>Tipo</th><th>Estado</th><th>Última vez visto</th></tr></thead>
+                  <tbody>
+                  {% for dispositivo in dispositivos_recientes %}
+                    <tr>
+                      <td>{{ dispositivo.ip }}</td>
+                      <td>{{ dispositivo.hostname }}</td>
+                      <td>{{ dispositivo.tipo }}</td>
+                      <td>
+                        {% if dispositivo.estado|lower == 'activo' %}
+                          <span class="badge bg-success">Activo</span>
+                        {% elif dispositivo.estado|lower == 'inactivo' %}
+                          <span class="badge bg-secondary">Inactivo</span>
+                        {% else %}
+                          <span class="badge bg-light text-dark">{{ dispositivo.estado }}</span>
+                        {% endif %}
+                      </td>
+                      <td>{{ dispositivo.ultimo_visto if dispositivo.ultimo_visto is defined else '' }}</td>
+                    </tr>
+                  {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="panel h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5>Actividad reciente</h5>
+                <a href="#" class="text-success small">Ver más eventos →</a>
+              </div>
+              <div class="timeline">
+                {% for evento in actividad_reciente %}
+                  <div class="item">
+                    <div class="dot"></div>
+                    <div style="flex:1">
+                      <div class="d-flex justify-content-between"><strong>{{ evento.tipo }}</strong><small class="text-muted">{{ evento.created_at|default('') }}</small></div>
+                      <div class="text-muted small">{{ evento.descripcion }}</div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts + System Info -->
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-lg-6">
+            <div class="panel">
+              <h5>Resumen del sistema</h5>
+              <div class="row align-items-center">
+                <div class="col-6">
+                  <ul class="list-unstyled">
+                    <li><strong>Versión:</strong> {{ system_info.version }}</li>
+                    <li><strong>Base de datos:</strong> {{ system_info.base_datos }}</li>
+                    <li><strong>Scheduler:</strong> {{ 'Activo' if system_info.scheduler_activo else 'Inactivo' }}</li>
+                    <li><strong>Último inicio:</strong> {{ system_info.ultimo_inicio }}</li>
+                  </ul>
+                </div>
+                <div class="col-6">
+                  <canvas id="statusDonut" width="200" height="160"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="panel">
+              <h5>Tipos de dispositivos</h5>
+              <div class="chart-card">
+                <canvas id="typesBar" style="width:100%;max-height:260px"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events & History -->
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            <div class="panel">
+              <h5>Últimos eventos</h5>
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead class="table-light"><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th></tr></thead>
+                  <tbody>
+                  {% for evento in eventos %}
+                    <tr>
+                      <td>{{ evento.created_at }}</td>
+                      <td>{{ evento.tipo }}</td>
+                      <td>{{ evento.descripcion }}</td>
+                    </tr>
+                  {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="panel">
+              <h5>Historial reciente</h5>
+              <div class="table-responsive" style="max-height:320px;overflow:auto">
+                <table class="table table-sm">
+                  <thead class="table-light"><tr><th>Fecha</th><th>IP</th><th>Tipo</th><th>Cambios</th></tr></thead>
+                  <tbody>
+                  {% for item in historial %}
+                    <tr>
+                      <td>{{ item.created_at }}</td>
+                      <td>{{ item.ip }}</td>
+                      <td>{{ item.tipo }}</td>
+                      <td>{{ item.cambios }}</td>
+                    </tr>
+                  {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Bootstrap bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Prepare data for charts using Jinja2 variables (converted to JSON)
+      const total = Number({{ total_dispositivos or 0 }});
+      const active = Number({{ dispositivos_activos or 0 }});
+      const inactive = Math.max(0, total - active);
+
+      // Tipos -> array of {tipo, cantidad}
+      const tiposData = {{ tipos | tojson | safe }};
+      const tiposLabels = tiposData.map(t => t.tipo);
+      const tiposCounts = tiposData.map(t => t.cantidad);
+
+      // Donut chart: active / inactive
+      const ctxDonut = document.getElementById('statusDonut');
+      if(ctxDonut){
+        new Chart(ctxDonut, {
+          type:'doughnut',
+          data:{
+            labels:['Activos','Inactivos'],
+            datasets:[{data:[active, inactive],backgroundColor:['#10b981','#94f6cf'],hoverOffset:6}]
+          },
+          options:{plugins:{legend:{position:'bottom'}}}
+        });
+      }
+
+      // Bar chart for types
+      const ctxBar = document.getElementById('typesBar');
+      if(ctxBar){
+        new Chart(ctxBar,{
+          type:'bar',
+          data:{labels:tiposLabels,datasets:[{label:'Cantidad',data:tiposCounts,backgroundColor:'#059669'}]},
+          options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}},plugins:{legend:{display:false}}}
+        });
+      }
+
+      // Small UX: Update button reloads the page
+      document.querySelectorAll('.btn-update').forEach(b=>b.addEventListener('click',()=>location.reload()));
+    </script>
+
+  </body>
+</html>

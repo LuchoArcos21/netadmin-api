@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+netmiko
+paramiko
+pyyaml
+dicttoxml
+python-multipart
+pytest
+httpx
+bcrypt
+python-jose[cryptography]
+python-dotenv
+reportlab
+APScheduler
